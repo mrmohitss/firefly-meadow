@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 
 import { buildChristmas, bulbsFor, flakesFor } from './christmas'
+import { burstsFor, buildNewYear, clockFor } from './newyear'
 import { CHAT, GLASS, PALETTES } from './palette'
 import type { Season } from './palette'
 import { buildScene, fliesFor, phaseOf } from './scene'
@@ -14,7 +15,7 @@ const SCENE = 'firefly-meadow'
 const fill = atom({ plugin: 'firefly-meadow', key: 'fill' } as const, 0)
 // A fill to show in place of the live one (/meadow 90), or -1 for live.
 const preview = atom({ plugin: 'firefly-meadow', key: 'preview' } as const, -1)
-// Which scene: the firefly meadow, or the Christmas evening.
+// Which scene: the firefly meadow, the Christmas evening, or New Year's Eve.
 const season = atom({ plugin: 'firefly-meadow', key: 'season' } as const, 'christmas')
 // The season and phase whose look was last set, e.g. "christmas:night".
 const shownLook = atom({ plugin: 'firefly-meadow', key: 'look' } as const, '')
@@ -59,6 +60,23 @@ const SOUND: Record<Season, ThemeSetArgs['sound']> = {
       done: { layers: [{ wave: 'bell', notes: ['G5', 'B5', 'D6'], step: 0.12, gain: 0.18, release: 1.6 }], reverb: 0.35 },
     },
   },
+  newyear: {
+    ambience: {
+      layers: [
+        // The city's low hum.
+        { wave: 'brown', drone: true, gain: 0.04, filter: { type: 'lowpass', hz: 260 } },
+        // Fireworks far across the river: a soft thump now and then.
+        { wave: 'pink', scatter: 0.12, gain: 0.05, attack: 0.01, release: 0.9, filter: { type: 'lowpass', hz: 220 } },
+        // And their crackle as they fade.
+        { wave: 'crackle', scatter: 0.12, gain: 0.025, attack: 0.05, release: 1.2, filter: { type: 'highpass', hz: 1800 }, pan: 0.3 },
+      ],
+      reverb: 0.4,
+    },
+    cues: {
+      // Glasses clinking.
+      done: { layers: [{ wave: 'bell', notes: ['C6', 'E6', 'G6', 'C7'], step: 0.08, gain: 0.16, release: 1.4 }], reverb: 0.35 },
+    },
+  },
 }
 
 const bucket = (percent: number) => Math.max(0, Math.min(100, Math.round(percent / 2) * 2))
@@ -71,23 +89,31 @@ const LABEL: Record<Season, Record<Phase, string>> = {
     night: 'silent night',
     sync: 'silent night · lights in sync',
   },
+  newyear: {
+    dusk: "new year's eve",
+    twilight: 'counting down',
+    night: 'almost midnight',
+    sync: 'midnight · happy new year!',
+  },
 }
 
-const MARK: Record<Season, string> = { meadow: '✦', christmas: '❄' }
+const MARK: Record<Season, string> = { meadow: '✦', christmas: '❄', newyear: '✺' }
 
 function line(s: Season, percent: number): string {
   const lit = Math.min(10, Math.ceil(percent / 10))
-  return `${MARK[s].repeat(lit)}${'·'.repeat(10 - lit)} ${percent}% ${LABEL[s][phaseOf(percent / 100)]}`
+  const f = percent / 100
+  const when = s === 'newyear' && phaseOf(f) !== 'sync' ? ` · ${clockFor(f)}` : ''
+  return `${MARK[s].repeat(lit)}${'·'.repeat(10 - lit)} ${percent}% ${LABEL[s][phaseOf(f)]}${when}`
 }
 
 function describe(s: Season, percent: number): string {
   const f = percent / 100
-  return s === 'christmas'
-    ? `${bulbsFor(f)} tree lights and ${flakesFor(f)} snowflakes, ${LABEL[s][phaseOf(f)]}`
-    : `${fliesFor(f)} fireflies, ${LABEL[s][phaseOf(f)]}`
+  if (s === 'christmas') return `${bulbsFor(f)} tree lights and ${flakesFor(f)} snowflakes, ${LABEL[s][phaseOf(f)]}`
+  if (s === 'newyear') return `${burstsFor(f)} fireworks, ${clockFor(f)}`
+  return `${fliesFor(f)} fireflies, ${LABEL[s][phaseOf(f)]}`
 }
 
-const asSeason = (v: unknown): Season => (v === 'meadow' ? 'meadow' : 'christmas')
+const asSeason = (v: unknown): Season => (v === 'meadow' || v === 'newyear' ? v : 'christmas')
 
 async function shownFill($: EngineInterface): Promise<number> {
   const forced = await read($, preview)
@@ -136,8 +162,24 @@ async function loadSeason($: EngineInterface): Promise<void> {
   await update($, season, () => saved)
 }
 
+const SEASON_WORDS: Record<string, Season> = {
+  christmas: 'christmas',
+  xmas: 'christmas',
+  newyear: 'newyear',
+  'new-year': 'newyear',
+  nye: 'newyear',
+  fireflies: 'meadow',
+  meadow: 'meadow',
+}
+
+const SEASON_NAME: Record<Season, string> = {
+  meadow: 'Firefly meadow',
+  christmas: 'Christmas evening',
+  newyear: "New Year's Eve",
+}
+
 const HELP =
-  '/meadow christmas or /meadow fireflies switches the scene; /meadow 90 previews a fill; /meadow alone goes back to live.'
+  '/meadow christmas, /meadow newyear or /meadow fireflies switches the scene; /meadow 90 previews a fill; /meadow alone goes back to live.'
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
@@ -148,8 +190,8 @@ export const register: Register = on => {
 
     await $.command.register({
       name: 'meadow',
-      description: 'Switch scene (/meadow christmas, /meadow fireflies), preview a fill (/meadow 90), or go back to live',
-      argumentHint: '[christmas|fireflies|0-100]',
+      description: 'Switch scene (/meadow christmas, newyear, fireflies), preview a fill (/meadow 90), or go back to live',
+      argumentHint: '[christmas|newyear|fireflies|0-100]',
     })
 
     await loadSeason($)
@@ -182,7 +224,9 @@ export const register: Register = on => {
         $.ui.toast(
           s === 'christmas'
             ? 'Every light on the tree is twinkling together: context is 85% full. A fresh chat might be cozy.'
-            : 'The fireflies are blinking in sync: context is 85% full. A fresh chat might be cozy.',
+            : s === 'newyear'
+              ? "It's midnight: context is 85% full. A fresh chat for the new year?"
+              : 'The fireflies are blinking in sync: context is 85% full. A fresh chat might be cozy.',
         )
       }
       if (percent < 85 && (await read($, nudged))) {
@@ -197,13 +241,13 @@ export const register: Register = on => {
   on('command.run', { command: 'meadow' }, async ($, e) => {
     const arg = e.args.trim().toLowerCase().replace(/%$/, '')
 
-    if (arg === 'christmas' || arg === 'xmas' || arg === 'fireflies' || arg === 'meadow') {
-      const s: Season = arg === 'christmas' || arg === 'xmas' ? 'christmas' : 'meadow'
-      await update($, season, () => s)
-      await $.store.set('season', s)
+    const picked = SEASON_WORDS[arg]
+    if (picked !== undefined) {
+      await update($, season, () => picked)
+      await $.store.set('season', picked)
       await showFill($)
       const percent = await shownFill($)
-      return { text: `${s === 'christmas' ? 'Christmas evening' : 'Firefly meadow'}: ${describe(s, percent)}.` }
+      return { text: `${SEASON_NAME[picked]}: ${describe(picked, percent)}.` }
     }
 
     const s = asSeason(await read($, season))
@@ -230,7 +274,17 @@ export const register: Register = on => {
     const percent = await shownFill($)
     const f = percent / 100
 
-    if (asSeason(await read($, season)) === 'christmas') {
+    const s = asSeason(await read($, season))
+    if (s === 'newyear') {
+      return (
+        <Svg
+          source={buildNewYear(f)}
+          alt={`A city skyline at ${clockFor(f)} on New Year's Eve, ${burstsFor(f)} fireworks bursting overhead`}
+          isInteractive
+        />
+      )
+    }
+    if (s === 'christmas') {
       return (
         <Svg
           source={buildChristmas(f)}

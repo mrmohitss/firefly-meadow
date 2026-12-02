@@ -4,7 +4,7 @@ import type { ThemeBackdropGlass, ThemeColor, ThemeColors, ThemeStyle } from 'cl
 import { makeColors } from './make-colors.js'
 import type { Phase } from './scene'
 
-export type Season = 'meadow' | 'christmas'
+export type Season = 'meadow' | 'christmas' | 'newyear'
 
 type Look = { theme: ThemeColors; problems: string[] }
 type Text3 = { primary: string; secondary: string; muted: string }
@@ -45,9 +45,17 @@ const X_DUSK = palette('Christmas · snowy dusk', XMAS_ROLES, XMAS_TEXT, ['#121c
 const X_TWILIGHT = palette('Christmas · first lights', XMAS_ROLES, XMAS_TEXT, ['#101a1e', '#152126', '#1b282d', '#202e33'])
 const X_NIGHT = palette('Christmas · silent night', XMAS_ROLES, XMAS_TEXT, ['#0c1320', '#111a28', '#172131', '#1c2737'])
 
+// New Year's Eve: champagne gold leads; coral red, mint green, violet for "pro".
+const NY_ROLES = { accent: '#e9c46a', danger: '#ef5b6b', success: '#5cc8a0', warning: '#f0a35e', pro: '#c77dff' }
+const NY_TEXT = { primary: '#f3f1fa', secondary: '#d5d3e6', muted: '#aeabc6' }
+const N_DUSK = palette("New Year's Eve · ten o'clock", NY_ROLES, NY_TEXT, ['#131735', '#191d3d', '#1f2446', '#252a4d'])
+const N_TWILIGHT = palette("New Year's Eve · eleven", NY_ROLES, NY_TEXT, ['#10132e', '#161a36', '#1c203f', '#222746'])
+const N_NIGHT = palette("New Year's Eve · midnight", NY_ROLES, NY_TEXT, ['#0a0c22', '#10132b', '#161a34', '#1c203b'])
+
 export const PALETTES: Record<Season, Record<Phase, Look>> = {
   meadow: { dusk: M_DUSK, twilight: M_TWILIGHT, night: M_NIGHT, sync: M_NIGHT },
   christmas: { dusk: X_DUSK, twilight: X_TWILIGHT, night: X_NIGHT, sync: X_NIGHT },
+  newyear: { dusk: N_DUSK, twilight: N_TWILIGHT, night: N_NIGHT, sync: N_NIGHT },
 }
 
 // Frosted panels tinted to the sky, so the words stay easy to read.
@@ -63,6 +71,12 @@ export const GLASS: Record<Season, Record<Phase, ThemeBackdropGlass>> = {
     twilight: { blur: 14, tint: '#101a1e', opacity: 0.62 },
     night: { blur: 16, tint: '#0c1320', opacity: 0.64 },
     sync: { blur: 16, tint: '#0c1320', opacity: 0.64 },
+  },
+  newyear: {
+    dusk: { blur: 14, tint: '#131735', opacity: 0.6 },
+    twilight: { blur: 14, tint: '#10132e', opacity: 0.62 },
+    night: { blur: 16, tint: '#0a0c22', opacity: 0.64 },
+    sync: { blur: 16, tint: '#0a0c22', opacity: 0.64 },
   },
 }
 
@@ -153,6 +167,23 @@ const xmasChat = (card: ThemeColor, cardLow: ThemeColor, row: ThemeColor) =>
     rowEdge: '#cfe0f040',
   })
 
+// New Year's Eve: your messages violet with a gold edge, replies a midnight
+// card, tool rows edged in firework cyan.
+const nyChat = (card: ThemeColor, cardLow: ThemeColor, row: ThemeColor) =>
+  chat({
+    text: '#f3f1fa',
+    heading: '#e9c46a',
+    card,
+    cardLow,
+    cardEdge: '#e9c46a33',
+    bubble: '#3b1f52f2',
+    bubbleEdge: '#e9c46a80',
+    glow: '#c77dff2e',
+    row,
+    rowText: '#d5d3e6',
+    rowEdge: '#6fd8ff40',
+  })
+
 export const CHAT: Record<Season, Record<Phase, ThemeStyle>> = {
   meadow: {
     dusk: meadowChat('#2a2238f0', '#211a2cf0', '#3b2c22f2', '#231c2feb'),
@@ -165,5 +196,11 @@ export const CHAT: Record<Season, Record<Phase, ThemeStyle>> = {
     twilight: xmasChat('#1a3030f0', '#132426f0', '#152126eb'),
     night: xmasChat('#172b2ef0', '#101f24f0', '#111a28eb'),
     sync: xmasChat('#172b2ef0', '#101f24f0', '#111a28eb'),
+  },
+  newyear: {
+    dusk: nyChat('#1f2448f0', '#171b3af0', '#191d3deb'),
+    twilight: nyChat('#1c2042f0', '#141834f0', '#161a36eb'),
+    night: nyChat('#171a38f0', '#0f122af0', '#10132beb'),
+    sync: nyChat('#171a38f0', '#0f122af0', '#10132beb'),
   },
 }

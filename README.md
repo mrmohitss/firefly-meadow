@@ -1,6 +1,6 @@
 # Firefly Meadow
 
-A cozy Claude Code mod. An animated scene sits behind the conversation, the app's colors and chat bubbles match it, and the scene changes as your context window fills. It comes with two seasons: a firefly meadow and a Christmas evening, which is on by default.
+A cozy Claude Code mod. An animated scene sits behind the conversation, the app's colors and chat bubbles match it, and the scene changes as your context window fills. It comes with three seasons: a Christmas evening (on by default), New Year's Eve, and a firefly meadow.
 
 ## Install
 
@@ -23,6 +23,7 @@ claude plugin install firefly-meadow --marketplace mrmohitss/firefly-meadow
 | Command | What it does |
 |---|---|
 | `/meadow christmas` | Switch to the Christmas evening. Your pick is remembered. |
+| `/meadow newyear` | Switch to New Year's Eve |
 | `/meadow fireflies` | Switch to the firefly meadow |
 | `/meadow 90` | Preview the scene at any fill, from 0 to 100 |
 | `/meadow` | Go back to your live context fill |
@@ -35,6 +36,16 @@ claude plugin install firefly-meadow --marketplace mrmohitss/firefly-meadow
 - **As context fills:** more tree lights come on (6 to 60), the snow falls heavier, and the sky goes from snowy dusk to silent night. From 85%, every light twinkles together and you get a nudge to start a fresh chat.
 - **Colors and chat:** gold accents. Your messages are holly-red bubbles with a gold edge, Claude's replies are pine-green cards, and headings are gold serif.
 - **Sound:** a crackling fire, distant sleigh bells, and a three-bell chime when Claude finishes.
+
+## New Year's Eve
+
+![New Year's Eve at 8%, 45%, 78% and 94% context full](docs/newyear-examples.png)
+
+- **The scene:** a city skyline with lit windows under a night sky full of fireworks.
+- **As context fills:** more fireworks go up (3 to 26) and the clock runs from 10 pm toward midnight, shown in the status line. At 85% it's midnight: the finale bursts in two waves, 2027 lights up, and you get a nudge to start the new year with a fresh chat.
+- **Colors and chat:** midnight blue with champagne-gold accents. Your messages are violet bubbles with a gold edge, Claude's replies are midnight cards, and tool rows are edged in firework cyan.
+- **Sound:** the city's low hum, distant firework thumps and crackle, and clinking glasses when Claude finishes.
+- **Gentle on the eyes:** each burst blooms and fades slowly, once every few seconds, with no flashing.
 
 ## Firefly meadow
 
@@ -52,13 +63,13 @@ claude plugin install firefly-meadow --marketplace mrmohitss/firefly-meadow
 
 ## Status line
 
-A mini scene with your fill, such as `❄❄❄❄❄····· 45% first lights` or `✦✦✦✦······· 34% twilight`.
+A mini scene with your fill, such as `❄❄❄❄❄····· 45% first lights`, `✺✺✺✺✺····· 45% counting down · 11:04 pm` or `✦✦✦✦······· 34% twilight`.
 
 ## Accessibility
 
-- **Reduced motion:** every firefly, light and snowflake has a resting place, so the scene still looks finished when it stands still.
+- **Reduced motion:** every firefly, light, snowflake and firework has a resting place, so the scene still looks finished when it stands still.
 - **Readable text:** message and tool-row boxes are nearly opaque, so the words keep strong contrast over the scene.
 
 ## Developing
 
-`claude plugin validate .` checks the mod, and `claude plugin test .` runs the tests in `tests/`. The scenes are pure functions in `hooks/scene.ts` and `hooks/christmas.ts`, and the colors and chat styles are in `hooks/palette.ts`.
+`claude plugin validate .` checks the mod, and `claude plugin test .` runs the tests in `tests/`. The scenes are pure functions in `hooks/scene.ts`, `hooks/christmas.ts` and `hooks/newyear.ts`, and the colors and chat styles are in `hooks/palette.ts`.

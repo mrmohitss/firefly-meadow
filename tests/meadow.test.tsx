@@ -15,7 +15,7 @@ const BACKDROP = {
 const fireflies = (svg: string) => (svg.match(/class="fl /g) ?? []).length
 
 // Stands in for the engine; collects every theme the mod sets.
-function engine(on: TestOn, percent: number, themes: unknown[] = [], season = 'meadow') {
+function engine(on: TestOn, percent: number, themes: unknown[] = [], season = 'meadow', statuses: string[] = []) {
   on('store.get', () => ({ value: season }))
   on('store.set', () => ({ value: undefined }))
   on('command.register', () => ({ value: { command: 'meadow' } }))
@@ -28,7 +28,10 @@ function engine(on: TestOn, percent: number, themes: unknown[] = [], season = 'm
   })
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('session.measure', (_, e) => ({ changed: e.changed }))
-  on('ui.status', () => ({ value: undefined }))
+  on('ui.status', (_, e) => {
+    statuses.push(String(e.text))
+    return { value: undefined }
+  })
   on('ui.toast', () => ({ value: undefined }))
 }
 
@@ -108,4 +111,34 @@ test('/meadow christmas switches the scene, colors and chat style', async ($, on
   const svg = String((await ui.find({ type: 'Svg' }))?.props.source)
   expect(litBulbs(svg)).toBeGreaterThan(0)
   await ui.unmount()
+})
+
+const fireworks = (svg: string) => (svg.match(/class="bk /g) ?? []).length
+
+test("new year's eve: more fireworks, and the clock runs to midnight", async ($, on) => {
+  const statuses: string[] = []
+  engine(on, 10, [], 'newyear', statuses)
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+
+  const ui = await $.ui.mount(BACKDROP)
+  const before = String((await ui.find({ type: 'Svg' }))?.props.source)
+  await meadow($, '94')
+  const after = String((await ui.find({ type: 'Svg' }))?.props.source)
+
+  expect(fireworks(before)).toBeLessThan(6)
+  expect(fireworks(after)).toBeGreaterThan(20)
+  expect(after).toContain('class="sy"')
+  expect(statuses.some(t => t.includes('pm'))).toBe(true)
+  expect(statuses.at(-1)).toContain('happy new year')
+  await ui.unmount()
+})
+
+test('/meadow newyear switches the colors and chat style', async ($, on) => {
+  const themes: unknown[] = []
+  engine(on, 10, themes)
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await meadow($, 'newyear')
+
+  const last = themes.at(-1) as { style?: { UserMessage: { backgroundColor: string } } }
+  expect(last.style?.UserMessage.backgroundColor).toBe('#3b1f52f2')
 })
