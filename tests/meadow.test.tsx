@@ -15,7 +15,15 @@ const BACKDROP = {
 const fireflies = (svg: string) => (svg.match(/class="fl /g) ?? []).length
 
 // Stands in for the engine; collects every theme the mod sets.
-function engine(on: TestOn, percent: number, themes: unknown[] = [], season = 'meadow', statuses: string[] = []) {
+function engine(
+  on: TestOn,
+  percent: number,
+  themes: unknown[] = [],
+  season = 'meadow',
+  statuses: string[] = [],
+  now = () => new Date(2026, 11, 31, 23, 0).getTime(),
+) {
+  on('clock.now', () => ({ value: now() }))
   on('store.get', () => ({ value: season }))
   on('store.set', () => ({ value: undefined }))
   on('command.register', () => ({ value: { command: 'meadow' } }))
@@ -141,4 +149,24 @@ test('/meadow newyear switches the colors and chat style', async ($, on) => {
 
   const last = themes.at(-1) as { style?: { UserMessage: { backgroundColor: string } } }
   expect(last.style?.UserMessage.backgroundColor).toBe('#3b1f52f2')
+})
+
+test('the finale shows the year being welcomed, from the date', async ($, on) => {
+  let now = new Date(2027, 11, 31, 23, 30).getTime()
+  engine(on, 0, [], 'newyear', [], () => now)
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await meadow($, '94')
+
+  const ui = await $.ui.mount(BACKDROP)
+  const eve = String((await ui.find({ type: 'Svg' }))?.props.source)
+  // 2028: the "8" is drawn in the fourth cell.
+  expect(eve).toContain('translate(174 0)" d="M20 34C')
+  expect(String((await ui.find({ type: 'Svg' }))?.props.alt)).toContain("New Year's Eve 2027")
+  await ui.unmount()
+
+  // On New Year's Day it still shows the year that just began.
+  now = new Date(2028, 0, 1, 0, 30).getTime()
+  const day = await $.ui.mount(BACKDROP)
+  expect(String((await day.find({ type: 'Svg' }))?.props.source)).toContain('translate(174 0)" d="M20 34C')
+  await day.unmount()
 })

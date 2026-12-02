@@ -42,9 +42,10 @@ claude plugin install firefly-meadow --marketplace mrmohitss/firefly-meadow
 ![New Year's Eve at 8%, 45%, 78% and 94% context full](docs/newyear-examples.png)
 
 - **The scene:** a city skyline with lit windows under a night sky full of fireworks.
-- **As context fills:** more fireworks go up (3 to 26) and the clock runs from 10 pm toward midnight, shown in the status line. At 85% it's midnight: the finale bursts in two waves, 2027 lights up, and you get a nudge to start the new year with a fresh chat.
+- **As context fills:** more fireworks go up (3 to 26) and the clock runs from 10 pm toward midnight, shown in the status line. At 85% it's midnight: the finale bursts in two waves, the coming year lights up, and you get a nudge to start the new year with a fresh chat.
 - **Colors and chat:** midnight blue with champagne-gold accents. Your messages are violet bubbles with a gold edge, Claude's replies are midnight cards, and tool rows are edged in firework cyan.
 - **Sound:** the city's low hum, distant firework thumps and crackle, and clinking glasses when Claude finishes.
+- **Always the right year:** the year is worked out from today's date. From July it shows next year, and until then this one, so New Year's Day still shows the year that just began.
 - **Gentle on the eyes:** each burst blooms and fades slowly, once every few seconds, with no flashing.
 
 ## Firefly meadow

@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 
 import { buildChristmas, bulbsFor, flakesFor } from './christmas'
-import { burstsFor, buildNewYear, clockFor } from './newyear'
+import { burstsFor, buildNewYear, celebratedYear, clockFor } from './newyear'
 import { CHAT, GLASS, PALETTES } from './palette'
 import type { Season } from './palette'
 import { buildScene, fliesFor, phaseOf } from './scene'
@@ -276,10 +276,12 @@ export const register: Register = on => {
 
     const s = asSeason(await read($, season))
     if (s === 'newyear') {
+      // The year to welcome comes from today's date, so it stays right each year.
+      const year = celebratedYear(await $.clock.now())
       return (
         <Svg
-          source={buildNewYear(f)}
-          alt={`A city skyline at ${clockFor(f)} on New Year's Eve, ${burstsFor(f)} fireworks bursting overhead`}
+          source={buildNewYear(f, year)}
+          alt={`A city skyline at ${clockFor(f)} on New Year's Eve ${year - 1}, ${burstsFor(f)} fireworks bursting overhead`}
           isInteractive
         />
       )

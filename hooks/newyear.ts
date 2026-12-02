@@ -1,6 +1,6 @@
 // The New Year's Eve season: a city skyline under fireworks. As the context
 // fills, more fireworks go up and the clock runs toward midnight; from 85%
-// it is midnight, the finale bursts together and 2027 lights up.
+// it is midnight, the finale bursts and the coming year lights up.
 // Pure, like scene.ts, so the previews render from the same function.
 
 import { STARS, clamp, mix, phaseOf, r1, rng } from './scene'
@@ -81,13 +81,35 @@ const CITY = (() => {
   return { body, lit }
 })()
 
-// 2027 in lights, drawn as strokes so no font is needed.
-const YEAR = (() => {
-  const two = (x: number) => `M${x} 14Q${x} 0 ${x + 20} 0Q${x + 40} 0 ${x + 40} 18Q${x + 40} 30 ${x} 70H${x + 40}`
-  const zero = (x: number) => `M${x + 20} 0C${x + 45} 0 ${x + 45} 70 ${x + 20} 70C${x - 5} 70 ${x - 5} 0 ${x + 20} 0Z`
-  const seven = (x: number) => `M${x} 0H${x + 40}L${x + 14} 70`
-  return two(0) + zero(58) + two(116) + seven(174)
-})()
+// The year being welcomed: from July on, next year; until then, this one,
+// so New Year's Day still shows the year that just began.
+export function celebratedYear(ms: number): number {
+  const d = new Date(ms)
+  return d.getMonth() >= 6 ? d.getFullYear() + 1 : d.getFullYear()
+}
+
+// Each digit as strokes in a 40 by 70 box, so no font is needed.
+const DIGITS: Record<string, string> = {
+  '0': 'M20 0C45 0 45 70 20 70C-5 70 -5 0 20 0Z',
+  '1': 'M8 14L24 0V70',
+  '2': 'M0 14Q0 0 20 0Q40 0 40 18Q40 30 0 70H40',
+  '3': 'M2 8Q20 -6 36 8Q42 28 16 34Q42 36 40 56Q30 76 0 62',
+  '4': 'M30 70V0L0 48H42',
+  '5': 'M38 0H4L2 32Q22 24 36 36Q44 52 30 66Q14 74 0 64',
+  '6': 'M36 4Q10 -4 4 30Q0 70 22 70Q40 70 40 50Q40 32 22 32Q6 32 2 46',
+  '7': 'M0 0H40L14 70',
+  '8': 'M20 34C-2 34 -2 0 20 0C42 0 42 34 20 34C-4 34 -4 70 20 70C44 70 44 34 20 34Z',
+  '9': 'M38 24Q38 0 20 0Q2 0 2 20Q2 38 20 38Q36 38 38 24Q40 60 10 70',
+}
+
+// The year as stroked digits, each placed in its own 58-wide cell.
+function yearMarks(year: number, stroke: string, width: number, opacity = 1): string {
+  const digits = String(year)
+    .split('')
+    .map((c, i) => `<path transform="translate(${i * 58} 0)" d="${DIGITS[c] ?? ''}"/>`)
+    .join('')
+  return `<g fill="none" stroke="${stroke}" stroke-width="${width}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round">${digits}</g>`
+}
 
 const STYLE = `
 .bk{transform-box:fill-box;transform-origin:center}
@@ -115,7 +137,7 @@ const glows = COLORS.map(
     `<radialGradient id="g${i}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`,
 ).join('')
 
-export function buildNewYear(fillIn: number): string {
+export function buildNewYear(fillIn: number, year: number): string {
   const fill = clamp(fillIn)
   const sync = phaseOf(fill) === 'sync'
   const night = clamp(0.5 + fill * 0.5)
@@ -136,9 +158,8 @@ export function buildNewYear(fillIn: number): string {
     )
     .join('')
 
-  const year = sync
-    ? `<g transform="translate(110 150)" class="yr"><path d="${YEAR}" fill="none" stroke="#ffd66b" stroke-width="16" opacity=".25" stroke-linecap="round" stroke-linejoin="round"/>` +
-      `<path d="${YEAR}" fill="none" stroke="#fff2c4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`
+  const yearSvg = sync
+    ? `<g transform="translate(110 150)" class="yr">${yearMarks(year, '#ffd66b', 16, 0.25)}${yearMarks(year, '#fff2c4', 6)}</g>`
     : ''
 
   return (
@@ -154,7 +175,7 @@ export function buildNewYear(fillIn: number): string {
     STARS.map(s => `<circle class="t${s.tw}" cx="${s.x}" cy="${s.y}" r="${s.r}"/>`).join('') +
     '</g>' +
     `<g fill="none" stroke-linecap="round"${sync ? ' class="sy"' : ''}>${bursts}</g>` +
-    year +
+    yearSvg +
     // City glow on the low sky, then the skyline and its windows.
     `<rect y="${H * 0.55}" width="${W}" height="${H * 0.45}" fill="url(#haze)"/>` +
     `<path d="${CITY.body}" fill="${city}"/>` +
