@@ -4,7 +4,7 @@ import type { ThemeBackdropGlass, ThemeColor, ThemeColors, ThemeStyle } from 'cl
 import { makeColors } from './make-colors.js'
 import type { Phase } from './scene'
 
-export type Season = 'meadow' | 'christmas' | 'newyear'
+export type Season = 'meadow' | 'christmas' | 'newyear' | 'diwali'
 
 type Look = { theme: ThemeColors; problems: string[] }
 type Text3 = { primary: string; secondary: string; muted: string }
@@ -52,10 +52,18 @@ const N_DUSK = palette("New Year's Eve · ten o'clock", NY_ROLES, NY_TEXT, ['#13
 const N_TWILIGHT = palette("New Year's Eve · eleven", NY_ROLES, NY_TEXT, ['#10132e', '#161a36', '#1c203f', '#222746'])
 const N_NIGHT = palette("New Year's Eve · midnight", NY_ROLES, NY_TEXT, ['#0a0c22', '#10132b', '#161a34', '#1c203b'])
 
+// Diwali: marigold leads; gold for warning, rani pink for "pro".
+const DW_ROLES = { accent: '#ff9f43', danger: '#e5484d', success: '#58c28a', warning: '#f0c04a', pro: '#e573c7' }
+const DW_TEXT = { primary: '#fbf1e4', secondary: '#e3d3cf', muted: '#bba8ae' }
+const D_DUSK = palette('Diwali · evening', DW_ROLES, DW_TEXT, ['#1d1220', '#24172a', '#2b1c32', '#31213a'])
+const D_TWILIGHT = palette('Diwali · lamps lighting', DW_ROLES, DW_TEXT, ['#180f1d', '#1f1525', '#261b2d', '#2c2034'])
+const D_NIGHT = palette('Diwali · festival night', DW_ROLES, DW_TEXT, ['#120a16', '#18101e', '#1f1626', '#251b2d'])
+
 export const PALETTES: Record<Season, Record<Phase, Look>> = {
   meadow: { dusk: M_DUSK, twilight: M_TWILIGHT, night: M_NIGHT, sync: M_NIGHT },
   christmas: { dusk: X_DUSK, twilight: X_TWILIGHT, night: X_NIGHT, sync: X_NIGHT },
   newyear: { dusk: N_DUSK, twilight: N_TWILIGHT, night: N_NIGHT, sync: N_NIGHT },
+  diwali: { dusk: D_DUSK, twilight: D_TWILIGHT, night: D_NIGHT, sync: D_NIGHT },
 }
 
 // Frosted panels tinted to the sky, so the words stay easy to read.
@@ -77,6 +85,12 @@ export const GLASS: Record<Season, Record<Phase, ThemeBackdropGlass>> = {
     twilight: { blur: 14, tint: '#10132e', opacity: 0.62 },
     night: { blur: 16, tint: '#0a0c22', opacity: 0.64 },
     sync: { blur: 16, tint: '#0a0c22', opacity: 0.64 },
+  },
+  diwali: {
+    dusk: { blur: 14, tint: '#1d1220', opacity: 0.6 },
+    twilight: { blur: 14, tint: '#180f1d', opacity: 0.62 },
+    night: { blur: 16, tint: '#120a16', opacity: 0.64 },
+    sync: { blur: 16, tint: '#120a16', opacity: 0.64 },
   },
 }
 
@@ -184,6 +198,23 @@ const nyChat = (card: ThemeColor, cardLow: ThemeColor, row: ThemeColor) =>
     rowEdge: '#6fd8ff40',
   })
 
+// Diwali: your messages a deep saffron with a marigold edge, replies a plum
+// card, tool rows edged in rani pink.
+const dwChat = (card: ThemeColor, cardLow: ThemeColor, row: ThemeColor) =>
+  chat({
+    text: '#fbf1e4',
+    heading: '#ff9f43',
+    card,
+    cardLow,
+    cardEdge: '#f0c04a33',
+    bubble: '#5a2318f2',
+    bubbleEdge: '#ff9f4380',
+    glow: '#ff9f432e',
+    row,
+    rowText: '#e3d3cf',
+    rowEdge: '#e573c740',
+  })
+
 export const CHAT: Record<Season, Record<Phase, ThemeStyle>> = {
   meadow: {
     dusk: meadowChat('#2a2238f0', '#211a2cf0', '#3b2c22f2', '#231c2feb'),
@@ -202,5 +233,11 @@ export const CHAT: Record<Season, Record<Phase, ThemeStyle>> = {
     twilight: nyChat('#1c2042f0', '#141834f0', '#161a36eb'),
     night: nyChat('#171a38f0', '#0f122af0', '#10132beb'),
     sync: nyChat('#171a38f0', '#0f122af0', '#10132beb'),
+  },
+  diwali: {
+    dusk: dwChat('#2b1c32f0', '#21152af0', '#24172aeb'),
+    twilight: dwChat('#271a2ef0', '#1d1324f0', '#1f1525eb'),
+    night: dwChat('#21162af0', '#170f1ef0', '#18101eeb'),
+    sync: dwChat('#21162af0', '#170f1ef0', '#18101eeb'),
   },
 }

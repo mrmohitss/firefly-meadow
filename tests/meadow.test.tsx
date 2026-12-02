@@ -170,3 +170,26 @@ test('the finale shows the year being welcomed, from the date', async ($, on) =>
   expect(String((await day.find({ type: 'Svg' }))?.props.source)).toContain('translate(174 0)" d="M20 34C')
   await day.unmount()
 })
+
+const litDiyas = (svg: string) => (svg.match(/class="fm /g) ?? []).length
+
+test('diwali: more diyas are lit as the context fills, and the look follows', async ($, on) => {
+  const themes: unknown[] = []
+  const statuses: string[] = []
+  engine(on, 10, themes, 'meadow', statuses)
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await meadow($, 'diwali')
+
+  const ui = await $.ui.mount(BACKDROP)
+  const before = String((await ui.find({ type: 'Svg' }))?.props.source)
+  await meadow($, '94')
+  const after = String((await ui.find({ type: 'Svg' }))?.props.source)
+
+  expect(litDiyas(before)).toBeLessThan(12)
+  expect(litDiyas(after)).toBeGreaterThan(28)
+  expect(after).toContain('class="sy"')
+  expect(statuses.at(-1)).toContain('happy diwali')
+  const last = themes.at(-1) as { style?: { UserMessage: { backgroundColor: string } } }
+  expect(last.style?.UserMessage.backgroundColor).toBe('#5a2318f2')
+  await ui.unmount()
+})

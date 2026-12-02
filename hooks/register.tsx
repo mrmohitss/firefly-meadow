@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 
 import { buildChristmas, bulbsFor, flakesFor } from './christmas'
+import { buildDiwali, diyasFor, lanternsFor } from './diwali'
 import { burstsFor, buildNewYear, celebratedYear, clockFor } from './newyear'
 import { CHAT, GLASS, PALETTES } from './palette'
 import type { Season } from './palette'
@@ -15,7 +16,7 @@ const SCENE = 'firefly-meadow'
 const fill = atom({ plugin: 'firefly-meadow', key: 'fill' } as const, 0)
 // A fill to show in place of the live one (/meadow 90), or -1 for live.
 const preview = atom({ plugin: 'firefly-meadow', key: 'preview' } as const, -1)
-// Which scene: the firefly meadow, the Christmas evening, or New Year's Eve.
+// Which scene: the firefly meadow, Christmas, New Year's Eve or Diwali.
 const season = atom({ plugin: 'firefly-meadow', key: 'season' } as const, 'christmas')
 // The season and phase whose look was last set, e.g. "christmas:night".
 const shownLook = atom({ plugin: 'firefly-meadow', key: 'look' } as const, '')
@@ -77,6 +78,23 @@ const SOUND: Record<Season, ThemeSetArgs['sound']> = {
       done: { layers: [{ wave: 'bell', notes: ['C6', 'E6', 'G6', 'C7'], step: 0.08, gain: 0.16, release: 1.4 }], reverb: 0.35 },
     },
   },
+  diwali: {
+    ambience: {
+      layers: [
+        // A warm, low drone, like a tanpura far off.
+        { wave: 'triangle', notes: ['C3', 'G3', 'C4'], drone: true, gain: 0.03, filter: { type: 'lowpass', hz: 700 }, tremolo: { hz: 0.2, depth: 0.3 } },
+        // Small bells now and then.
+        { wave: 'bell', notes: ['E6', 'A6'], scatter: 0.06, gain: 0.02, release: 1.6, pan: -0.3 },
+        // Crackers popping across town.
+        { wave: 'crackle', scatter: 0.08, gain: 0.02, attack: 0.02, release: 0.8, filter: { type: 'highpass', hz: 1500 }, pan: 0.35 },
+      ],
+      reverb: 0.35,
+    },
+    cues: {
+      // A small bell.
+      done: { layers: [{ wave: 'bell', notes: ['C5', 'G5', 'C6'], step: 0.15, gain: 0.17, release: 1.8 }], reverb: 0.35 },
+    },
+  },
 }
 
 const bucket = (percent: number) => Math.max(0, Math.min(100, Math.round(percent / 2) * 2))
@@ -95,9 +113,15 @@ const LABEL: Record<Season, Record<Phase, string>> = {
     night: 'almost midnight',
     sync: 'midnight · happy new year!',
   },
+  diwali: {
+    dusk: 'evening',
+    twilight: 'lamps lighting',
+    night: 'festival night',
+    sync: 'every lamp aglow · happy diwali!',
+  },
 }
 
-const MARK: Record<Season, string> = { meadow: '✦', christmas: '❄', newyear: '✺' }
+const MARK: Record<Season, string> = { meadow: '✦', christmas: '❄', newyear: '✺', diwali: '✷' }
 
 function line(s: Season, percent: number): string {
   const lit = Math.min(10, Math.ceil(percent / 10))
@@ -110,10 +134,11 @@ function describe(s: Season, percent: number): string {
   const f = percent / 100
   if (s === 'christmas') return `${bulbsFor(f)} tree lights and ${flakesFor(f)} snowflakes, ${LABEL[s][phaseOf(f)]}`
   if (s === 'newyear') return `${burstsFor(f)} fireworks, ${clockFor(f)}`
+  if (s === 'diwali') return `${diyasFor(f)} diyas lit and ${lanternsFor(f)} lanterns rising, ${LABEL[s][phaseOf(f)]}`
   return `${fliesFor(f)} fireflies, ${LABEL[s][phaseOf(f)]}`
 }
 
-const asSeason = (v: unknown): Season => (v === 'meadow' || v === 'newyear' ? v : 'christmas')
+const asSeason = (v: unknown): Season => (v === 'meadow' || v === 'newyear' || v === 'diwali' ? v : 'christmas')
 
 async function shownFill($: EngineInterface): Promise<number> {
   const forced = await read($, preview)
@@ -168,6 +193,8 @@ const SEASON_WORDS: Record<string, Season> = {
   newyear: 'newyear',
   'new-year': 'newyear',
   nye: 'newyear',
+  diwali: 'diwali',
+  deepavali: 'diwali',
   fireflies: 'meadow',
   meadow: 'meadow',
 }
@@ -176,10 +203,11 @@ const SEASON_NAME: Record<Season, string> = {
   meadow: 'Firefly meadow',
   christmas: 'Christmas evening',
   newyear: "New Year's Eve",
+  diwali: 'Diwali',
 }
 
 const HELP =
-  '/meadow christmas, /meadow newyear or /meadow fireflies switches the scene; /meadow 90 previews a fill; /meadow alone goes back to live.'
+  '/meadow christmas, newyear, diwali or fireflies switches the scene; /meadow 90 previews a fill; /meadow alone goes back to live.'
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
@@ -190,8 +218,8 @@ export const register: Register = on => {
 
     await $.command.register({
       name: 'meadow',
-      description: 'Switch scene (/meadow christmas, newyear, fireflies), preview a fill (/meadow 90), or go back to live',
-      argumentHint: '[christmas|newyear|fireflies|0-100]',
+      description: 'Switch scene (/meadow christmas, newyear, diwali, fireflies), preview a fill (/meadow 90), or go back to live',
+      argumentHint: '[christmas|newyear|diwali|fireflies|0-100]',
     })
 
     await loadSeason($)
@@ -226,7 +254,9 @@ export const register: Register = on => {
             ? 'Every light on the tree is twinkling together: context is 85% full. A fresh chat might be cozy.'
             : s === 'newyear'
               ? "It's midnight: context is 85% full. A fresh chat for the new year?"
-              : 'The fireflies are blinking in sync: context is 85% full. A fresh chat might be cozy.',
+              : s === 'diwali'
+                ? 'Every lamp is lit: context is 85% full. A fresh chat for a fresh start?'
+                : 'The fireflies are blinking in sync: context is 85% full. A fresh chat might be cozy.',
         )
       }
       if (percent < 85 && (await read($, nudged))) {
@@ -282,6 +312,15 @@ export const register: Register = on => {
         <Svg
           source={buildNewYear(f, year)}
           alt={`A city skyline at ${clockFor(f)} on New Year's Eve ${year - 1}, ${burstsFor(f)} fireworks bursting overhead`}
+          isInteractive
+        />
+      )
+    }
+    if (s === 'diwali') {
+      return (
+        <Svg
+          source={buildDiwali(f)}
+          alt={`A Diwali night: ${diyasFor(f)} diyas lit along a rooftop courtyard, rangoli on the floor, ${lanternsFor(f)} lanterns rising`}
           isInteractive
         />
       )
