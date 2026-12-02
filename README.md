@@ -16,8 +16,6 @@ Answer `y` to add the marketplace, then pick a scope. Or from a shell:
 claude plugin install firefly-meadow --marketplace mrmohitss/firefly-meadow
 ```
 
-The repository is private, so whoever installs the mod needs access to it on GitHub, and GitHub set up on their own computer.
-
 **Where it shows:** the backdrop, colors, chat styling and sound draw in the Claude desktop app. The mobile app draws the backdrop and colors. The terminal shows the status line.
 
 ## Commands
