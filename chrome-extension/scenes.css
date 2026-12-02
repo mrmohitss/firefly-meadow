@@ -1,0 +1,107 @@
+/* Built by build.mjs from the mod's scenes. Do not edit by hand. */
+
+.ffm-s-meadow .d0{animation:ffm-meadow-d0 19s ease-in-out infinite alternate}
+.ffm-s-meadow .d1{animation:ffm-meadow-d1 23s ease-in-out infinite alternate}
+.ffm-s-meadow .d2{animation:ffm-meadow-d2 17s ease-in-out infinite alternate}
+.ffm-s-meadow .d3{animation:ffm-meadow-d3 27s ease-in-out infinite alternate}
+.ffm-s-meadow .d4{animation:ffm-meadow-d4 21s ease-in-out infinite alternate}
+.ffm-s-meadow .d5{animation:ffm-meadow-d5 25s ease-in-out infinite alternate}
+@keyframes ffm-meadow-d0{to{transform:translate(60px,-34px)}}
+@keyframes ffm-meadow-d1{to{transform:translate(-48px,-22px)}}
+@keyframes ffm-meadow-d2{to{transform:translate(34px,28px)}}
+@keyframes ffm-meadow-d3{to{transform:translate(-70px,18px)}}
+@keyframes ffm-meadow-d4{to{transform:translate(22px,-46px)}}
+@keyframes ffm-meadow-d5{to{transform:translate(-30px,40px)}}
+.ffm-s-meadow .b0{animation:ffm-meadow-bl 2.8s ease-in-out infinite}
+.ffm-s-meadow .b1{animation:ffm-meadow-bl 3.6s ease-in-out -1.2s infinite}
+.ffm-s-meadow .b2{animation:ffm-meadow-bl 4.4s ease-in-out -2.6s infinite}
+.ffm-s-meadow .b3{animation:ffm-meadow-bl 3.1s ease-in-out -0.7s infinite}
+.ffm-s-meadow .b4{animation:ffm-meadow-bl 5.2s ease-in-out -3.9s infinite}
+.ffm-s-meadow .b5{animation:ffm-meadow-bl 4s ease-in-out -1.9s infinite}
+.ffm-s-meadow .sy .fl{animation:ffm-meadow-sy 3.4s ease-in-out infinite}
+@keyframes ffm-meadow-bl{0%,100%{opacity:.25}55%{opacity:.3}70%{opacity:1}85%{opacity:.45}}
+@keyframes ffm-meadow-sy{0%,100%{opacity:.3}50%{opacity:1}}
+.ffm-s-meadow .t0{animation:ffm-meadow-tw 4s ease-in-out infinite}
+.ffm-s-meadow .t1{animation:ffm-meadow-tw 6s ease-in-out -2s infinite}
+.ffm-s-meadow .t2{animation:ffm-meadow-tw 5s ease-in-out -4s infinite}
+@keyframes ffm-meadow-tw{50%{opacity:.35}}
+.ffm-s-meadow .g{transform-origin:50% 100%}
+.ffm-s-meadow .g0{animation:ffm-meadow-sw 7s ease-in-out infinite alternate}
+.ffm-s-meadow .g1{animation:ffm-meadow-sw 9s ease-in-out -3s infinite alternate}
+.ffm-s-meadow .g2{animation:ffm-meadow-sw 8s ease-in-out -5s infinite alternate}
+@keyframes ffm-meadow-sw{from{transform:skewX(-2.2deg)}to{transform:skewX(2.2deg)}}
+
+
+.ffm-s-christmas .f0{animation:ffm-christmas-fall 46s linear infinite}
+.ffm-s-christmas .f1{animation:ffm-christmas-fall 32s linear infinite}
+.ffm-s-christmas .f2{animation:ffm-christmas-fall 22s linear infinite}
+@keyframes ffm-christmas-fall{from{transform:translateY(0)}to{transform:translateY(1000px)}}
+.ffm-s-christmas .x0{animation:ffm-christmas-sx 7s ease-in-out infinite alternate}
+.ffm-s-christmas .x1{animation:ffm-christmas-sx 9s ease-in-out -4s infinite alternate}
+.ffm-s-christmas .x2{animation:ffm-christmas-sx 11s ease-in-out -7s infinite alternate}
+@keyframes ffm-christmas-sx{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.ffm-s-christmas .b0{animation:ffm-christmas-tk 3.2s ease-in-out infinite}
+.ffm-s-christmas .b1{animation:ffm-christmas-tk 4.1s ease-in-out -1.4s infinite}
+.ffm-s-christmas .b2{animation:ffm-christmas-tk 5s ease-in-out -2.7s infinite}
+.ffm-s-christmas .b3{animation:ffm-christmas-tk 3.7s ease-in-out -0.8s infinite}
+.ffm-s-christmas .b4{animation:ffm-christmas-tk 4.6s ease-in-out -3.3s infinite}
+.ffm-s-christmas .b5{animation:ffm-christmas-tk 5.6s ease-in-out -2s infinite}
+@keyframes ffm-christmas-tk{0%,100%{opacity:1}50%{opacity:.5}}
+.ffm-s-christmas .sy .bu{animation:ffm-christmas-sy 3.4s ease-in-out infinite}
+@keyframes ffm-christmas-sy{0%,100%{opacity:.45}50%{opacity:1}}
+.ffm-s-christmas .st{animation:ffm-christmas-st 6s ease-in-out infinite}
+@keyframes ffm-christmas-st{50%{opacity:.75}}
+.ffm-s-christmas .t0{animation:ffm-christmas-tw 4s ease-in-out infinite}
+.ffm-s-christmas .t1{animation:ffm-christmas-tw 6s ease-in-out -2s infinite}
+.ffm-s-christmas .t2{animation:ffm-christmas-tw 5s ease-in-out -4s infinite}
+@keyframes ffm-christmas-tw{50%{opacity:.35}}
+.ffm-s-christmas .sm{animation:ffm-christmas-sm 14s ease-in-out infinite}
+@keyframes ffm-christmas-sm{0%{opacity:0;transform:translate(0,0)}30%{opacity:.35}100%{opacity:0;transform:translate(36px,-120px)}}
+
+
+.ffm-s-newyear .bk{transform-box:fill-box;transform-origin:center}
+.ffm-s-newyear .n0{animation:ffm-newyear-bk 4.6s ease-out infinite}
+.ffm-s-newyear .n1{animation:ffm-newyear-bk 5.4s ease-out -1.7s infinite}
+.ffm-s-newyear .n2{animation:ffm-newyear-bk 6.2s ease-out -3.9s infinite}
+.ffm-s-newyear .n3{animation:ffm-newyear-bk 4.9s ease-out -2.6s infinite}
+.ffm-s-newyear .n4{animation:ffm-newyear-bk 5.8s ease-out -0.9s infinite}
+.ffm-s-newyear .n5{animation:ffm-newyear-bk 6.8s ease-out -5.1s infinite}
+.ffm-s-newyear .n6{animation:ffm-newyear-bk 5.1s ease-out -4.2s infinite}
+.ffm-s-newyear .n7{animation:ffm-newyear-bk 6.5s ease-out -2.2s infinite}
+@keyframes ffm-newyear-bk{0%{transform:scale(.15);opacity:0}6%{opacity:1}36%{transform:scale(1);opacity:.9}64%{transform:scale(1.06);opacity:0}100%{transform:scale(1.06);opacity:0}}
+.ffm-s-newyear .sy .bk{animation:ffm-newyear-bk 4s ease-out infinite}
+.ffm-s-newyear .sy .a .bk{animation-delay:-2s}
+.ffm-s-newyear .t0{animation:ffm-newyear-tw 4s ease-in-out infinite}
+.ffm-s-newyear .t1{animation:ffm-newyear-tw 6s ease-in-out -2s infinite}
+.ffm-s-newyear .t2{animation:ffm-newyear-tw 5s ease-in-out -4s infinite}
+@keyframes ffm-newyear-tw{50%{opacity:.35}}
+.ffm-s-newyear .yr{animation:ffm-newyear-yr 5s ease-in-out infinite}
+@keyframes ffm-newyear-yr{50%{opacity:.7}}
+
+
+.ffm-s-diwali .fm{transform-box:fill-box;transform-origin:50% 100%}
+.ffm-s-diwali .k0{animation:ffm-diwali-fk 2.4s ease-in-out infinite}
+.ffm-s-diwali .k1{animation:ffm-diwali-fk 3.1s ease-in-out -1.2s infinite}
+.ffm-s-diwali .k2{animation:ffm-diwali-fk 2.8s ease-in-out -0.5s infinite}
+.ffm-s-diwali .k3{animation:ffm-diwali-fk 3.5s ease-in-out -2.1s infinite}
+@keyframes ffm-diwali-fk{0%,100%{transform:scale(1,1)}35%{transform:scale(.9,1.08)}70%{transform:scale(1.05,.95)}}
+.ffm-s-diwali .gl{animation:ffm-diwali-gl 3.6s ease-in-out infinite}
+@keyframes ffm-diwali-gl{50%{opacity:.75}}
+.ffm-s-diwali .sy .fm{animation:ffm-diwali-fk 3s ease-in-out infinite}
+.ffm-s-diwali .sy .gl{animation:ffm-diwali-gl 3s ease-in-out infinite}
+.ffm-s-diwali .w0{animation:ffm-diwali-tw 4.5s ease-in-out infinite}
+.ffm-s-diwali .w1{animation:ffm-diwali-tw 5.5s ease-in-out -2s infinite}
+.ffm-s-diwali .w2{animation:ffm-diwali-tw 6.5s ease-in-out -4s infinite}
+@keyframes ffm-diwali-tw{50%{opacity:.45}}
+.ffm-s-diwali .t0{animation:ffm-diwali-tw 4s ease-in-out infinite}
+.ffm-s-diwali .t1{animation:ffm-diwali-tw 6s ease-in-out -2s infinite}
+.ffm-s-diwali .t2{animation:ffm-diwali-tw 5s ease-in-out -4s infinite}
+.ffm-s-diwali .a0{animation:ffm-diwali-up 70s linear infinite}
+.ffm-s-diwali .a1{animation:ffm-diwali-up 84s linear -30s infinite}
+.ffm-s-diwali .a2{animation:ffm-diwali-up 62s linear -12s infinite}
+.ffm-s-diwali .a3{animation:ffm-diwali-up 92s linear -55s infinite}
+.ffm-s-diwali .a4{animation:ffm-diwali-up 76s linear -40s infinite}
+.ffm-s-diwali .a5{animation:ffm-diwali-up 66s linear -22s infinite}
+@keyframes ffm-diwali-up{0%{transform:translate(0,340px);opacity:0}10%{opacity:1}85%{opacity:.9}100%{transform:translate(40px,-640px);opacity:0}}
+
+@media (prefers-reduced-motion: reduce) { #ffm-backdrop * { animation: none !important; } }

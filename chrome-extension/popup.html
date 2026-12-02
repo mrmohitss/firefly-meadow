@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Firefly Meadow</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; width: 280px; padding: 16px; background: #15131f; color: #f4ecdb; font: 13px/1.45 system-ui, sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 12px; color: #f5c46b; font-weight: 600; }
+  label { display: block; margin: 12px 0 4px; color: #cfc6d6; }
+  select, input[type=range] { width: 100%; }
+  select { background: #221e30; color: inherit; border: 1px solid #3a3450; border-radius: 6px; padding: 6px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row label { margin: 0; }
+  .note { margin-top: 12px; color: #a89fb3; font-size: 12px; }
+  b { color: #f5c46b; font-weight: 600; }
+  input[type=range] { accent-color: #f5c46b; }
+</style>
+</head>
+<body>
+  <h1>Firefly Meadow</h1>
+  <div class="row">
+    <label for="enabled">Show the scene</label>
+    <input id="enabled" type="checkbox" />
+  </div>
+
+  <label for="season">Season</label>
+  <select id="season">
+    <option value="christmas">Christmas evening</option>
+    <option value="newyear">New Year's Eve</option>
+    <option value="diwali">Diwali</option>
+    <option value="meadow">Firefly meadow</option>
+  </select>
+
+  <label for="opacity">Strength</label>
+  <input id="opacity" type="range" min="0.2" max="1" step="0.05" />
+
+  <div class="row" style="margin-top:12px">
+    <label for="live">Follow this conversation</label>
+    <input id="live" type="checkbox" />
+  </div>
+  <label for="preview">Preview a fill: <b id="previewValue"></b></label>
+  <input id="preview" type="range" min="0" max="100" step="2" />
+
+  <p class="note">This conversation looks about <b id="fill">…</b> full (an estimate from its length on the page).</p>
+  <script src="popup.js"></script>
+</body>
+</html>

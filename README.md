@@ -18,6 +18,24 @@ claude plugin install firefly-meadow --marketplace mrmohitss/firefly-meadow
 
 **Where it shows:** the backdrop, colors, chat styling and sound draw in the Claude desktop app. The mobile app draws the backdrop and colors. The terminal shows the status line.
 
+## claude.ai in Chrome
+
+Claude Code mods only draw inside Claude Code, so the regular Claude chat isn't themed by the mod. For claude.ai in Chrome, this repository also has a small extension in [`chrome-extension/`](chrome-extension). It layers the season's glowing parts over the page: lights, flames, fireflies, fireworks, snow and stars. Like the mod, the scene grows as the conversation does, so a longer chat lights more of the tree, more lamps or more fireflies.
+
+To install it:
+
+1. Download this repository (**Code → Download ZIP**) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the `chrome-extension` folder.
+4. Open claude.ai. Click the extension's icon to pick the season, set its strength, or preview a fill.
+
+Notes:
+
+- It looks best with claude.ai in dark mode.
+- claude.ai doesn't share its context window with extensions, so the fill is an estimate from the conversation's length on the page, at about four characters a token against a 200,000-token window.
+- The desktop app's Chat tab runs no extensions, so it can't be themed this way.
+- After changing the scenes in `hooks/`, rebuild the extension with `node chrome-extension/build.mjs`.
+
 ## Commands
 
 | Command | What it does |

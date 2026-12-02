@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Firefly Meadow for claude.ai",
+  "version": "0.1.0",
+  "description": "Seasonal scenes for claude.ai: Christmas, New Year's Eve, Diwali and a firefly meadow, growing as your conversation does.",
+  "permissions": ["storage"],
+  "action": { "default_title": "Firefly Meadow", "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["scenes.js", "content.js"],
+      "css": ["scenes.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
