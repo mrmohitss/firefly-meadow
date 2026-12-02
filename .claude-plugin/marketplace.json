@@ -1,0 +1,13 @@
+{
+  "name": "firefly-meadow",
+  "description": "Cozy Claude Code backdrops that change as your context window fills.",
+  "owner": {
+    "name": "Mohit Kumar"
+  },
+  "plugins": [
+    {
+      "name": "firefly-meadow",
+      "source": "./"
+    }
+  ]
+}

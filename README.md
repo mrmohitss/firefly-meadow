@@ -1,0 +1,66 @@
+# Firefly Meadow
+
+A cozy Claude Code mod. An animated scene sits behind the conversation, the app's colors and chat bubbles match it, and the scene changes as your context window fills. It comes with two seasons: a firefly meadow and a Christmas evening, which is on by default.
+
+## Install
+
+At the prompt of a Claude Code terminal session:
+
+```
+/plugin install firefly-meadow --marketplace mrmohitss/firefly-meadow
+```
+
+Answer `y` to add the marketplace, then pick a scope. Or from a shell:
+
+```bash
+claude plugin install firefly-meadow --marketplace mrmohitss/firefly-meadow
+```
+
+The repository is private, so whoever installs the mod needs access to it on GitHub, and GitHub set up on their own computer.
+
+**Where it shows:** the backdrop, colors, chat styling and sound draw in the Claude desktop app. The mobile app draws the backdrop and colors. The terminal shows the status line.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/meadow christmas` | Switch to the Christmas evening. Your pick is remembered. |
+| `/meadow fireflies` | Switch to the firefly meadow |
+| `/meadow 90` | Preview the scene at any fill, from 0 to 100 |
+| `/meadow` | Go back to your live context fill |
+
+## Christmas evening
+
+![The Christmas scene at 8%, 45%, 78% and 94% context full](docs/christmas-examples.png)
+
+- **The scene:** a tree with a gold star, a cabin with a lit window and chimney smoke, and pines on snowy hills.
+- **As context fills:** more tree lights come on (6 to 60), the snow falls heavier, and the sky goes from snowy dusk to silent night. From 85%, every light twinkles together and you get a nudge to start a fresh chat.
+- **Colors and chat:** gold accents. Your messages are holly-red bubbles with a gold edge, Claude's replies are pine-green cards, and headings are gold serif.
+- **Sound:** a crackling fire, distant sleigh bells, and a three-bell chime when Claude finishes.
+
+## Firefly meadow
+
+![The meadow at 8%, 45%, 78% and 94% context full](docs/meadow-examples.png)
+
+| Context used | Sky | Fireflies |
+|---|---|---|
+| 0–29% | Dusk: peach and lavender, a low warm glow | 6 to ~40 |
+| 30–69% | Twilight: stars fade in | ~40 to ~95 |
+| 70–84% | Night: the moon rises | ~95 to ~120 |
+| 85%+ | The fireflies blink in sync, a hint to start a fresh chat | up to 140 |
+
+- **Colors and chat:** plum at dusk, slate at twilight, indigo at night, with firefly-amber accents. Your messages are warm lantern bubbles, and replies are cards of evening sky.
+- **Sound:** a soft breeze, distant crickets, and a two-note chime when Claude finishes.
+
+## Status line
+
+A mini scene with your fill, such as `❄❄❄❄❄····· 45% first lights` or `✦✦✦✦······· 34% twilight`.
+
+## Accessibility
+
+- **Reduced motion:** every firefly, light and snowflake has a resting place, so the scene still looks finished when it stands still.
+- **Readable text:** message and tool-row boxes are nearly opaque, so the words keep strong contrast over the scene.
+
+## Developing
+
+`claude plugin validate .` checks the mod, and `claude plugin test .` runs the tests in `tests/`. The scenes are pure functions in `hooks/scene.ts` and `hooks/christmas.ts`, and the colors and chat styles are in `hooks/palette.ts`.

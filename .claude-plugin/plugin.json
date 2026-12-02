@@ -1,0 +1,9 @@
+{
+  "name": "firefly-meadow",
+  "version": "0.1.0",
+  "description": "A cozy dusky meadow behind the app: drifting fireflies, dusk-to-night colors, and more fireflies as the context window fills.",
+  "author": {
+    "name": "Mohit Kumar"
+  },
+  "types": "./types/index.d.ts"
+}
